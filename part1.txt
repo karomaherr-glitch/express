@@ -1,0 +1,74 @@
+Part1: Node Internals (3 Grades):
+==============================================================================================
+
+1. What is the Node.js Event Loop? (0.5 Grade)
+
+The Event Loop helps Node.js handle Asynchronous operation without wating for them to finish
+it excutes callback when operations are completed
+
+==============================================================================================
+==============================================================================================
+
+2. What is Libuv and What Role Does It Play in Node.js? (0.5 Grade)
+
+Libuv is a library used by Node.js to handle asynchronous operations. It provides the Event Loop and Thread Pool
+
+==============================================================================================
+==============================================================================================
+
+3. How Does Node.js Handle Asynchronous Operations Under the Hood? (0.5 Grade)
+
+Node.js handles asynchronous operations using the Event Loop and Libuv
+For example:. when Node.js reads a file:
+1. It starts reading the file
+2. It continues executing other code
+3. When reading is completed, the Callback is executed
+4. The program continues without waiting for the file
+
+==============================================================================================
+==============================================================================================
+
+4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js? (0.5 Grade)
+
+They work together to execute code in Node.js
+1. Call Stack: Executes the code and functions one by one
+2. Event Queue: Stores callbacks waiting to be executed
+3. Event Loop: Checks if the Call Stack is empty and moves callbacks from the Event Queue to the Call Stack
+
+==============================================================================================
+==============================================================================================
+
+5. What is the Node.js Thread Pool and How to Set the Thread Pool Size? (0.5 Grade)
+
+The Thread Pool: is a group of threads used by Node.js to handle time-consuming operations
+
+How it works:
+1. Node.js sends the operation to the Thread Pool
+2. A thread starts working on the operation
+3. Node.js continues executing other code
+4. When the operation finishes the result is returned
+5. The Callback is executed
+
+How to set the Thread Pool Size:
+We use UV_THREADPOOL_SIZE to change the number of threads.
+
+Example:
+process.env.UV_THREADPOOL_SIZE = 4;
+
+==============================================================================================
+==============================================================================================
+
+6. How Does Node.js Handle Blocking and Non-Blocking Code Execution? (0.5 Grade)
+
+1.Blocking code stops the execution of other code until the current operation finishes.
+Example:
+1. Node.js starts an operation
+2. It waits until the operation finishes.
+3. Then it executes the next code
+
+
+2.Non-blocking code allows Node.js to continue executing other code without waiting for the current operation to finish.
+Example:
+1. Node.js starts an operation
+2. It continues executing other code
+3. When the operation finishes, the Callback is executed
